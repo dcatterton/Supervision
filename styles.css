@@ -1,0 +1,272 @@
+.content-container {
+  max-width: 960px;
+  border: 4px dashed silver;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.content {
+  padding: 2rem;
+}
+
+/* View Switcher Styling */
+forge-view {
+  width: 100%;
+  height: 200px;
+  border: 2px dashed grey;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+}
+
+#full-drawer {
+  --forge-drawer-width: 550px;
+  display: none;
+}
+
+.toolbar-title-container {
+  display: flex;
+  gap: 4px;
+  flex-direction: column;
+}
+
+.toolbar-title-container span {
+  margin: 0;
+}
+
+.medium {
+  color: var(--forge-theme-text-medium);
+}
+
+.secondary-toolbar {
+  --forge-toolbar-height: 70px;
+}
+
+/* Drawer Styles */
+.drawer-profile-section {
+  padding: 16px 16px 0 16px;
+}
+
+.profile-container {
+  display: flex;
+  gap: 16px;
+
+}
+
+.profile-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.profile-details {
+  flex: 1;
+}
+
+forge-tab-bar {
+  margin-left: -16px;
+  margin-right: -16px;
+  margin-bottom: 0px;
+  margin-top: 16px;
+}
+
+.profile-name {
+  color: var(--forge-theme-primary);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+  text-decoration: underline;
+}
+
+.profile-info-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 4px;
+  color: var(--forge-theme-text-medium);
+}
+
+.profile-info-row--last {
+  margin-bottom: 8px;
+}
+
+.profile-info-icon {
+  font-size: 18px;
+}
+
+.profile-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge-high-risk {
+  --forge-badge-background: var(--forge-theme-error);
+  --forge-badge-color: var(--forge-theme-on-error);
+}
+
+.badge-warning {
+  --forge-badge-background: var(--forge-theme-tertiary);
+  --forge-badge-color: var(--forge-theme-on-tertiary);
+}
+
+/* Tab Content Styles */
+.tab-content {
+  padding: 16px 16px 16px 16px;
+  overflow-y: auto;
+  background: var(--forge-theme-surface-container-minimum);
+  height: 100%;
+}
+
+/* Card Styles */
+.card-spacing {
+  margin-bottom: 16px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-header--start {
+  align-items: flex-start;
+}
+
+.card-title {
+  margin: 0;
+}
+
+.button-content {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.button-icon {
+  font-size: 18px;
+}
+
+/* Case Details Styles */
+.case-details-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.case-details-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.case-details-label {
+  color: var(--forge-theme-medium-text);
+}
+
+/* Section Styles */
+.section-spacing {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  margin: 0 0 12px 0;
+  letter-spacing: 1px;
+}
+
+/* Compliance Issue Card */
+.compliance-card {
+  margin-bottom: 12px;
+  --forge-card-padding: 12px;
+}
+
+.compliance-card-content {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.compliance-card-content--center {
+  align-items: center;
+}
+
+.compliance-icon {
+  color: var(--forge-theme-error);
+  font-size: 24px;
+}
+
+.card-content-flex {
+  flex: 1;
+}
+
+.card-item-title {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.card-item-subtitle {
+  color: var(--forge-theme-text-medium);
+}
+
+/* Success Card */
+.success-card {
+  margin-bottom: 12px;
+  --forge-card-padding: 12px;
+}
+
+.success-card:last-child {
+  margin-bottom: 0;
+}
+
+.date-subtitle {
+  color: var(--forge-theme-text-secondary);
+}
+
+/* Toolbar Action Labels */
+.toolbar-action-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 22px;
+}
+
+/* Recording Controls */
+.recording-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.visit-notes-field {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.recording-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--forge-theme-error);
+}
+
+.recording-indicator {
+  font-size: 16px;
+  color: var(--forge-theme-error);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
