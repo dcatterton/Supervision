@@ -32,7 +32,7 @@
 
       <forge-label id="start-recording-label" class="toolbar-action-label" slot="end">
         <forge-icon-button id="start-recording-btn" dense>
-          <forge-icon name="radio_button_unchecked" external
+          <forge-icon name="record_circle_outline" external
             style="--forge-icon-color:var(--forge-theme-error);"></forge-icon>
         </forge-icon-button>
         <span>Start recording</span>
@@ -43,6 +43,12 @@
             style="--forge-icon-color:var(--forge-theme-error);"></forge-icon>
         </forge-icon-button>
         <span>Stop recording</span>
+      </forge-label>
+      <forge-label style="display: flex; flex-direction: column; align-items: center; margin-right: 22px;" slot="end">
+        <forge-icon-button dense>
+          <forge-icon name="mic_off" external></forge-icon>
+        </forge-icon-button>
+        <span>Mute mic</span>
       </forge-label>
       <forge-label style="display: flex; flex-direction: column; align-items: center; margin-right: 22px;" slot="end">
         <forge-icon-button dense disabled>
@@ -72,7 +78,7 @@
 
         <div class="drawer-profile-section">
           <div class="profile-container">
-            <img src="https://via.placeholder.com/80x80" alt="Profile" class="profile-image">
+            <img src="/image-4.jpg" alt="Profile" class="profile-image">
             <div class="profile-details">
               <a href="#" class="forge-typography--heading3 profile-name">John Doe (100045)</a>
               <div class="profile-info-row">
@@ -149,7 +155,7 @@
 
             <!-- Compliance issues -->
             <div class="section-spacing">
-              <h3 class="forge-typography--overline">COMPLIANCE ISSUES (2)</h3>
+              <h3 class="forge-typography--overline medium">COMPLIANCE ISSUES (2)</h3>
 
               <forge-card class="compliance-card">
                 <div class="compliance-card-content">
@@ -175,7 +181,7 @@
 
             <!-- Successes -->
             <div>
-              <h3 class="forge-typography--overline">SUCCESSES (2)</h3>
+              <h3 class="forge-typography--overline medium">SUCCESSES (2)</h3>
 
               <forge-card class="success-card">
                 <div class="compliance-card-content">
@@ -203,8 +209,41 @@
     </forge-drawer>
     <main slot="body" class="content">
       <div class="content-container">
+        <h1 class="forge-typography--heading5 page-title">Complete your office visit with John Doe | October 3rd, 2025</h1>
+        <forge-card style="margin-bottom: 16px;">
+          <p class="forge-typography--heading3 card-title" style="margin-bottom: 16px;">Review items</p>
+          <div class="review-items">
+            <p class="forge-typography--body1 no-items-message">No items added yet</p>
+            </div>
+
+            <div class="recommended-items">
+              <p class="forge-typography--overline medium">Recommended items (based on recent activity)</p>
+              <forge-card class="recommended-item-card">
+                <div class="recommended-item-card-container">
+                <p class="forge-typography--body2">Curfew violation on Sep 24th</p>
+                <forge-button variant="text" class="add-button">
+                  <forge-icon name="add" slot="start" external></forge-icon>
+                  <span>Add</span>
+                </forge-button>
+              </div>
+              </forge-card>
+              <forge-card class="recommended-item-card">
+                <div class="recommended-item-card-container">
+                <p class="forge-typography--body2">Missed drug test on Sep 3rd</p>
+                <forge-button variant="text" class="add-button">
+                  <forge-icon name="add" slot="start" external></forge-icon>
+                  <span>Add</span>
+                </forge-button>
+              </div>
+              </forge-card>
+            </div>
+            
+        </forge-card>
+
+
         <forge-card>
-          <h2 class="forge-typography--heading6 card-title">Visit Notes</h2>
+          <h2 class="forge-typography--heading3 card-title">Visit Notes</h2>
+          <p class="forge-typography--subheading1 medium">Enter your observations, key discussion points, and any important notes here. Notes will be automatically saved and included in the visit summary.</p>
           <div id="recording-status" class="recording-status hidden">
             <forge-icon name="fiber_manual_record" external class="recording-indicator"></forge-icon>
             <span class="forge-typography--body2">Recording...</span>
@@ -238,6 +277,115 @@
         e.preventDefault();
         fullDrawer.style.display = 'none';
         miniDrawer.style.display = 'block';
+      });
+
+      // Initialize drawer state - full drawer is open by default
+      miniDrawer.style.display = 'none';
+      fullDrawer.style.display = 'block';
+
+      // Review Items Functionality
+      const reviewItemsContainer = document.querySelector('.review-items');
+      const addButtons = document.querySelectorAll('.add-button');
+      
+      addButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+          e.preventDefault();
+          const card = button.closest('.recommended-item-card');
+          const itemText = card.querySelector('.forge-typography--body2').textContent;
+          
+          // Remove the "No items added yet" message if it exists
+          const noItemsMessage = reviewItemsContainer.querySelector('.no-items-message');
+          if (noItemsMessage) {
+            noItemsMessage.remove();
+          }
+          
+          // Create a new review item card with checkbox
+          const reviewItemCard = document.createElement('forge-card');
+          reviewItemCard.className = 'review-item-card';
+          reviewItemCard.innerHTML = `
+            <div class="review-item-content">
+              <forge-checkbox class="review-item-checkbox" id="checkbox-${Date.now()}">
+                <label>${itemText}</label>
+              </forge-checkbox>
+              <forge-button variant="text" class="remove-button">
+                <forge-icon name="close" external></forge-icon>
+              </forge-button>
+            </div>
+          `;
+          
+          // Add the new item to the review items container
+          reviewItemsContainer.appendChild(reviewItemCard);
+          
+          // Add event listener for the remove button
+          const removeButton = reviewItemCard.querySelector('.remove-button');
+          removeButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            reviewItemCard.remove();
+            
+            // Show "No items added yet" if no items remain
+            if (reviewItemsContainer.children.length === 0) {
+              const noItemsMessage = document.createElement('p');
+              noItemsMessage.className = 'forge-typography--body1 no-items-message';
+              noItemsMessage.textContent = 'No items added yet';
+              reviewItemsContainer.appendChild(noItemsMessage);
+            }
+          });
+          
+          // Add event listener for the checkbox
+          const checkbox = reviewItemCard.querySelector('forge-checkbox');
+          const checkboxLabel = reviewItemCard.querySelector('label');
+          const visitNotesTextarea = document.getElementById('visit-notes');
+          
+          // Store the item text for visit notes functionality
+          const itemTextForNotes = itemText;
+          
+          // Function to handle checkbox state changes
+          const handleCheckboxChange = (isChecked) => {
+            if (isChecked) {
+              checkboxLabel.classList.add('strikethrough');
+              // Add item to visit notes
+              const currentNotes = visitNotesTextarea.value;
+              const timestamp = new Date().toLocaleTimeString();
+              const newEntry = `\n• [${timestamp}] ${itemTextForNotes}`;
+              visitNotesTextarea.value = currentNotes + newEntry;
+            } else {
+              checkboxLabel.classList.remove('strikethrough');
+              // Remove item from visit notes
+              const currentNotes = visitNotesTextarea.value;
+              const entryToRemove = `\n• [${new Date().toLocaleTimeString()}] ${itemTextForNotes}`;
+              // Use a more robust removal method
+              const lines = currentNotes.split('\n');
+              const filteredLines = lines.filter(line => !line.includes(itemTextForNotes));
+              visitNotesTextarea.value = filteredLines.join('\n');
+            }
+          };
+          
+          // Wait for the custom element to be defined
+          setTimeout(() => {
+            // Try multiple event approaches
+            checkbox.addEventListener('forge-checkbox-change', (e) => {
+              console.log('forge-checkbox-change event fired', e.detail);
+              handleCheckboxChange(e.detail.checked);
+            });
+            
+            checkbox.addEventListener('change', (e) => {
+              console.log('change event fired', e.target.checked);
+              handleCheckboxChange(e.target.checked);
+            });
+            
+            // Also try click event on the label
+            checkboxLabel.addEventListener('click', (e) => {
+              setTimeout(() => {
+                const isChecked = checkbox.checked;
+                console.log('Label clicked, checkbox checked:', isChecked);
+                handleCheckboxChange(isChecked);
+              }, 10);
+            });
+          }, 100);
+          
+          // Hide the recommended item after adding
+          card.style.display = 'none';
+        });
       });
 
       // Speech Recognition Setup

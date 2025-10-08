@@ -1,8 +1,7 @@
 .content-container {
-  max-width: 960px;
-  border: 4px dashed silver;
+  max-width: 1240px;
   padding: 16px;
-  box-sizing: border-box;
+  margin: 0 auto;
 }
 
 .content {
@@ -22,6 +21,10 @@ forge-view {
 
 #full-drawer {
   --forge-drawer-width: 550px;
+  display: block;
+}
+
+#mini-drawer {
   display: none;
 }
 
@@ -133,7 +136,7 @@ forge-tab-bar {
 }
 
 .card-header--start {
-  align-items: flex-start;
+  align-items: center;
 }
 
 .card-title {
@@ -269,4 +272,67 @@ forge-tab-bar {
   50% {
     opacity: 0.4;
   }
+}
+
+.review-items {
+  min-height: 200px;
+}
+
+.recommended-item-card-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recommended-item-card {
+  --forge-card-padding: 0px 16px;
+  display: inline-block;
+}
+
+/* Review Item Cards */
+.review-item-card {
+  --forge-card-padding: 12px 16px;
+  margin-bottom: 8px;
+  border: 1px solid var(--forge-theme-outline-variant);
+}
+
+.review-item-card:last-child {
+  margin-bottom: 0;
+}
+
+.review-item-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-item-checkbox {
+  flex: 1;
+}
+
+.review-item-checkbox label {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.remove-button {
+  --forge-button-height: 32px;
+  --forge-button-min-width: 32px;
+  padding: 0;
+}
+
+.remove-button forge-icon {
+  font-size: 18px;
+  color: var(--forge-theme-text-medium);
+}
+
+.remove-button:hover forge-icon {
+  color: var(--forge-theme-error);
+}
+
+.strikethrough {
+  text-decoration: line-through;
+  color: var(--forge-theme-text-medium);
+  opacity: 0.7;
 }
