@@ -39,8 +39,7 @@
       </forge-label>
       <forge-label id="stop-recording-label" class="toolbar-action-label hidden" slot="end">
         <forge-icon-button id="stop-recording-btn" dense>
-          <forge-icon name="stop_circle" external
-            style="--forge-icon-color:var(--forge-theme-error);"></forge-icon>
+          <forge-icon name="stop_circle" external style="--forge-icon-color:var(--forge-theme-error);"></forge-icon>
         </forge-icon-button>
         <span>Stop recording</span>
       </forge-label>
@@ -109,141 +108,533 @@
         </div>
 
         <div class="tab-content">
-          <!-- Case details card -->
-          <forge-card class="card-spacing">
-            <div class="card-header">
-              <h2 class="forge-typography--heading3 card-title">Case details</h2>
-              <forge-button variant="text">
-                Open case
-                <forge-icon name="open_in_new" slot="end" external></forge-icon>
-              </forge-button>
-            </div>
-            <div class="case-details-grid">
-              <div class="case-details-row">
-                <div class="forge-typography--label2 case-details-label">Case number</div>
-                <div class="forge-typography--body2">00-CV-0000</div>
+          <!-- Overview Tab Content -->
+          <div id="overview-content" class="tab-panel active">
+            <!-- Case details card -->
+            <forge-card class="card-spacing">
+              <div class="card-header">
+                <h2 class="forge-typography--heading3 card-title">Case details</h2>
+                <forge-button variant="text">
+                  Open case
+                  <forge-icon name="open_in_new" slot="end" external></forge-icon>
+                </forge-button>
               </div>
-              <div class="case-details-row">
-                <div class="forge-typography--label2 case-details-label">Offense(s)</div>
-                <div class="forge-typography--body2">Drug Possession, Assault</div>
+              <div class="case-details-grid">
+                <div class="case-details-row">
+                  <div class="forge-typography--label2 case-details-label">Case number</div>
+                  <div class="forge-typography--body2">00-CV-0000</div>
+                </div>
+                <div class="case-details-row">
+                  <div class="forge-typography--label2 case-details-label">Offense(s)</div>
+                  <div class="forge-typography--body2">Drug Possession, Assault</div>
+                </div>
+                <div class="case-details-row">
+                  <div class="forge-typography--label2 case-details-label">Supervision type</div>
+                  <div class="forge-typography--body2">Standard Probation</div>
+                </div>
+                <div class="case-details-row">
+                  <div class="forge-typography--label2 case-details-label">Supervision start</div>
+                  <div class="forge-typography--body2">Jan 1, 2024</div>
+                </div>
+                <div class="case-details-row">
+                  <div class="forge-typography--label2 case-details-label">Expected completion</div>
+                  <div class="forge-typography--body2">Jan 1, 2026</div>
+                </div>
               </div>
-              <div class="case-details-row">
-                <div class="forge-typography--label2 case-details-label">Supervision type</div>
-                <div class="forge-typography--body2">Standard Probation</div>
-              </div>
-              <div class="case-details-row">
-                <div class="forge-typography--label2 case-details-label">Supervision start</div>
-                <div class="forge-typography--body2">Jan 1, 2024</div>
-              </div>
-              <div class="case-details-row">
-                <div class="forge-typography--label2 case-details-label">Expected completion</div>
-                <div class="forge-typography--body2">Jan 1, 2026</div>
-              </div>
-            </div>
-          </forge-card>
+            </forge-card>
 
-          <!-- Since last visit card -->
-          <forge-card>
-            <div class="card-header card-header--start">
-              <h2 class="forge-typography--heading3 card-title">Since last visit <span
-                  class="forge-typography--body1">(Sept 1, 2025)</span></h2>
-              <forge-button type="text">
-                <forge-icon name="auto_awesome" external class="button-icon"></forge-icon>
-                <span>Show recap</span>
-              </forge-button>
-            </div>
+            <!-- Since last visit card -->
+            <forge-card>
+              <div class="card-header card-header--start">
+                <h2 class="forge-typography--heading3 card-title">Since last visit <span
+                    class="forge-typography--body1">(Sept 1, 2025)</span></h2>
+                <forge-button type="text">
+                  <forge-icon name="auto_awesome" external class="button-icon"></forge-icon>
+                  <span>Show recap</span>
+                </forge-button>
+              </div>
 
-            <!-- Compliance issues -->
-            <div class="section-spacing">
-              <h3 class="forge-typography--overline medium">COMPLIANCE ISSUES (2)</h3>
+              <!-- Compliance issues -->
+              <div class="section-spacing">
+                <h3 class="forge-typography--overline medium">COMPLIANCE ISSUES (2)</h3>
 
               <forge-card class="compliance-card">
                 <div class="compliance-card-content">
-                  <forge-icon name="error" external class="compliance-icon"></forge-icon>
+                  <forge-icon name="warning" external class="compliance-icon"></forge-icon>
                   <div class="card-content-flex">
-                    <div class="forge-typography--body2">Curfew violation reported</div>
+                    <div class="forge-typography--heading1 card-item-title">Curfew violation reported</div>
                     <div class="forge-typography--label2 card-item-subtitle">Sep 24 • Reported home 1 hour past curfew
                     </div>
                   </div>
+                  <forge-button variant="text" class="add-button">
+                    <forge-icon name="add" slot="start" external></forge-icon>
+                    to agenda</forge-button>
                 </div>
               </forge-card>
 
               <forge-card class="compliance-card">
-                <div class="compliance-card-content compliance-card-content--center">
-                  <forge-icon name="error" external class="compliance-icon"></forge-icon>
+                <div class="compliance-card-content">
+                  <forge-icon name="warning" external class="compliance-icon"></forge-icon>
                   <div class="card-content-flex">
-                    <div class="forge-typography--body2">Failed drug test</div>
+                    <div class="forge-typography--heading1 card-item-title">Failed drug test</div>
                     <div class="forge-typography--label2 card-item-subtitle">Sep 3 • Failed drug test</div>
                   </div>
+                  <forge-button variant="text" class="add-button">
+                    <forge-icon name="add" slot="start" external></forge-icon>
+                    to agenda</forge-button>
                 </div>
               </forge-card>
-            </div>
+              </div>
 
-            <!-- Successes -->
-            <div>
-              <h3 class="forge-typography--overline medium">SUCCESSES (2)</h3>
+              <!-- Successes -->
+              <div>
+                <h3 class="forge-typography--overline medium">SUCCESSES (2)</h3>
 
               <forge-card class="success-card">
                 <div class="compliance-card-content">
+                  <forge-icon name="check_circle" external class="success-icon"></forge-icon>
                   <div class="card-content-flex">
-                    <div class="forge-typography--body2">Attended anger management class</div>
+                    <div class="forge-typography--heading1 card-item-title">Attended anger management class</div>
                     <div class="forge-typography--label2 card-item-subtitle">Sep 19 • Completed scheduled class</div>
                   </div>
+                  <forge-button variant="text" class="add-button">
+                    <forge-icon name="add" slot="start" external></forge-icon>
+                    to agenda</forge-button>
                 </div>
               </forge-card>
 
               <forge-card class="success-card">
                 <div class="compliance-card-content">
+                  <forge-icon name="check_circle" external class="success-icon"></forge-icon>
                   <div class="card-content-flex">
-                    <div class="forge-typography--body2">Attended education counseling</div>
+                    <div class="forge-typography--heading1 card-item-title">Attended education counseling</div>
                     <div class="forge-typography--label2 card-item-subtitle">Sep 15 • Completed all scheduled classes.
                     </div>
                   </div>
+                  <forge-button variant="text" class="add-button">
+                    <forge-icon name="add" slot="start" external></forge-icon>
+                    to agenda</forge-button>
                 </div>
               </forge-card>
+              </div>
+            </forge-card>
+          </div>
+
+          <!-- Terms Tab Content -->
+          <div id="terms-content" class="tab-panel">
+            <div class="card-header">
+              <h2 class="forge-typography--heading3 card-title">Terms and Conditions</h2>
+              <div class="forge-typography--body1 terms-updated">Last updated Sep 1, 2025</div>
             </div>
-          </forge-card>
+            <forge-card class="card-spacing">
+
+              <!-- Special Conditions Section -->
+              <div class="terms-section">
+                <h3 class="forge-typography--overline medium terms-section-title">SPECIAL CONDITIONS</h3>
+
+                <forge-expansion-panel class="terms-expansion-panel">
+                  <div slot="header" class="terms-panel-header">
+                    <div class="terms-panel-content">
+                      <forge-icon name="check_circle" external
+                        class="terms-status-icon terms-status-compliant"></forge-icon>
+                      <div class="terms-panel-text">
+                        <div class="forge-typography--body2">Community service: 40 hours remaining</div>
+                      </div>
+                      <forge-open-icon></forge-open-icon>
+
+                    </div>
+                  </div>
+                  <div class="terms-panel-details">
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Last verified</span>
+                      <span class="terms-detail-value">August 1st 2025</span>
+                    </div>
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Condition</span>
+                      <span class="terms-detail-value">Complete 100 hours of community service as directed by probation officer.</span>
+                    </div>
+                  </div>
+                </forge-expansion-panel>
+
+                <forge-expansion-panel class="terms-expansion-panel">
+                  <div slot="header" class="terms-panel-header">
+                    <div class="terms-panel-content">
+                      <forge-icon name="check_circle" external
+                        class="terms-status-icon terms-status-compliant"></forge-icon>
+                      <div class="terms-panel-text">
+                        <div class="forge-typography--body2">Attend anger management classes</div>
+                      </div>
+                      <forge-open-icon></forge-open-icon>
+                    </div>
+                  </div>
+                  <div class="terms-panel-details">
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Last verified</span>
+                      <span class="terms-detail-value">September 15th 2025</span>
+                    </div>
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Condition</span>
+                      <span class="terms-detail-value">Complete 12-session anger management program. Status: 8 of 12 sessions completed.</span>
+                    </div>
+                  </div>
+                </forge-expansion-panel>
+
+                <forge-expansion-panel class="terms-expansion-panel" expanded>
+                  <div slot="header" class="terms-panel-header">
+                    <div class="terms-panel-content">
+                      <forge-icon name="warning" external class="terms-status-icon terms-status-issue"></forge-icon>
+                      <div class="terms-panel-text">
+                        <div class="forge-typography--body2">Curfew: 10PM to 6AM</div>
+                      </div>
+                      <forge-badge class="terms-issue-badge">1 issue</forge-badge>
+                      <forge-open-icon></forge-open-icon>
+
+                    </div>
+                  </div>
+                  <div class="terms-panel-details">
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Last verified</span>
+                      <span class="terms-detail-value">August 1st 2025</span>
+                    </div>
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Condition</span>
+                      <span class="terms-detail-value">Comply with curfews set by officer.</span>
+                    </div>
+                    <div class="terms-issue-box">
+                      <div class="terms-issue-title">1 issue found</div>
+                      <div class="terms-issue-detail">John Doe returned home at 11:03 PM on September 3rd, 1 hour and 3 minutes past curfew.</div>
+                    </div>
+                  </div>
+                </forge-expansion-panel>
+              </div>
+            </forge-card>
+
+
+            <!-- Standard Conditions Section -->
+            <forge-card class="card-spacing">
+              <div class="terms-section">
+                <h3 class="forge-typography--overline medium terms-section-title">STANDARD CONDITIONS</h3>
+
+                <forge-expansion-panel class="terms-expansion-panel">
+                  <div slot="header" class="terms-panel-header">
+                    <div class="terms-panel-content">
+                      <forge-icon name="check_circle" external
+                        class="terms-status-icon terms-status-compliant"></forge-icon>
+                      <div class="terms-panel-text">
+                        <div class="forge-typography--body2">Report to officer monthly</div>
+                      </div>
+                      <forge-open-icon></forge-open-icon>
+                    </div>
+                  </div>
+                  <div class="terms-panel-details">
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Last verified</span>
+                      <span class="terms-detail-value">September 1st 2025</span>
+                    </div>
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Condition</span>
+                      <span class="terms-detail-value">Report to assigned probation officer on the first of each month.</span>
+                    </div>
+                  </div>
+                </forge-expansion-panel>
+
+                <forge-expansion-panel class="terms-expansion-panel">
+                  <div slot="header" class="terms-panel-header">
+                    <div class="terms-panel-content">
+                      <forge-icon name="warning" external class="terms-status-icon terms-status-issue"></forge-icon>
+                      <div class="terms-panel-text">
+                        <div class="forge-typography--body2">No alcohol or drug use</div>
+                      </div>
+                      <forge-badge class="terms-issue-badge">1 issue</forge-badge>
+                      <forge-open-icon></forge-open-icon>
+
+                    </div>
+                  </div>
+                  <div class="terms-panel-details">
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Last verified</span>
+                      <span class="terms-detail-value">September 3rd 2025</span>
+                    </div>
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Condition</span>
+                      <span class="terms-detail-value">Abstain from all alcohol and illegal drug use. Submit to random drug testing as directed.</span>
+                    </div>
+                    <div class="terms-issue-box">
+                      <div class="terms-issue-title">1 issue found</div>
+                      <div class="terms-issue-detail">Failed drug test on September 3rd, 2025. Positive for marijuana.</div>
+                    </div>
+                  </div>
+                </forge-expansion-panel>
+
+                <forge-expansion-panel class="terms-expansion-panel">
+                  <div slot="header" class="terms-panel-header">
+                    <div class="terms-panel-content">
+                      <forge-icon name="check_circle" external
+                        class="terms-status-icon terms-status-compliant"></forge-icon>
+                      <div class="terms-panel-text">
+                        <div class="forge-typography--body2">Maintain employment or education</div>
+                      </div>
+                      <forge-open-icon></forge-open-icon>
+                    </div>
+                  </div>
+                  <div class="terms-panel-details">
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Last verified</span>
+                      <span class="terms-detail-value">September 1st 2025</span>
+                    </div>
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Condition</span>
+                      <span class="terms-detail-value">Maintain steady employment or be enrolled in an educational program.</span>
+                    </div>
+                  </div>
+                </forge-expansion-panel>
+
+                <forge-expansion-panel class="terms-expansion-panel">
+                  <div slot="header" class="terms-panel-header">
+                    <div class="terms-panel-content">
+                      <forge-icon name="check_circle" external
+                        class="terms-status-icon terms-status-compliant"></forge-icon>
+                      <div class="terms-panel-text">
+                        <div class="forge-typography--body2">Stay within the district</div>
+                      </div>
+                      <forge-open-icon></forge-open-icon>
+                    </div>
+                  </div>
+                  <div class="terms-panel-details">
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Last verified</span>
+                      <span class="terms-detail-value">September 1st 2025</span>
+                    </div>
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Condition</span>
+                      <span class="terms-detail-value">Remain within the designated geographical area unless granted permission to travel.</span>
+                    </div>
+                  </div>
+                </forge-expansion-panel>
+
+                <forge-expansion-panel class="terms-expansion-panel">
+                  <div slot="header" class="terms-panel-header">
+                    <div class="terms-panel-content">
+                      <forge-icon name="check_circle" external
+                        class="terms-status-icon terms-status-compliant"></forge-icon>
+                      <div class="terms-panel-text">
+                        <div class="forge-typography--body2">No contact with victim(s)</div>
+                      </div>
+                      <forge-open-icon></forge-open-icon>
+                    </div>
+                  </div>
+                  <div class="terms-panel-details">
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Last verified</span>
+                      <span class="terms-detail-value">September 1st 2025</span>
+                    </div>
+                    <div class="terms-detail-row">
+                      <span class="terms-detail-label">Condition</span>
+                      <span class="terms-detail-value">No direct or indirect contact with any victims of the offense.</span>
+                    </div>
+                  </div>
+                </forge-expansion-panel>
+              </div>
+            </forge-card>
+          </div>
+
+          <!-- Activity Tab Content -->
+          <div id="activity-content" class="tab-panel">
+            <div class="activity-header">
+              <h2 class="forge-typography--heading3 activity-title">Activity since last visit <span
+                  class="forge-typography--body1 activity-date">(Sept 1, 2025)</span></h2>
+              <div class="activity-summary">
+                <span class="forge-typography--overline medium">ALL ACTIVITY</span>
+                <forge-badge class="activity-count-badge" theme="info-secondary">6</forge-badge>
+              </div>
+            </div>
+
+            <div class="activity-timeline">
+              <div class="timeline-line"></div>
+
+              <div class="activity-item">
+                <div class="timeline-marker timeline-marker--warning">
+                  <forge-icon name="warning" external></forge-icon>
+                </div>
+                <forge-card class="activity-card">
+                  <div class="activity-text">Curfew violation reported</div>
+                  <div class="activity-date">Sep 24th, 2025</div>
+                </forge-card>
+              </div>
+
+              <div class="activity-item">
+                <div class="timeline-marker timeline-marker--normal">
+                  <forge-icon name="circle" external></forge-icon>
+                </div>
+                <forge-card class="activity-card">
+                  <div class="activity-text">Attended anger management program</div>
+                  <div class="activity-date">Sep 19th, 2025</div>
+                </forge-card>
+              </div>
+
+              <div class="activity-item">
+                <div class="timeline-marker timeline-marker--normal">
+                  <forge-icon name="circle" external></forge-icon>
+                </div>
+                <forge-card class="activity-card">
+                  <div class="activity-text">Text reminder sent for program appointment</div>
+                  <div class="activity-date">Sep 18th, 2025</div>
+                </forge-card>
+              </div>
+
+              <div class="activity-item">
+                <div class="timeline-marker timeline-marker--warning">
+                  <forge-icon name="warning" external></forge-icon>
+                </div>
+                <forge-card class="activity-card">
+                  <div class="activity-text">Failed drug test - Alcohol</div>
+                  <div class="activity-date">Sep 3rd, 2025</div>
+                </forge-card>
+              </div>
+
+              <div class="activity-item">
+                <div class="timeline-marker timeline-marker--normal">
+                  <forge-icon name="circle" external></forge-icon>
+                </div>
+                <forge-card class="activity-card">
+                  <div class="activity-text">Text reminder sent for drug test appointment</div>
+                  <div class="activity-date">Sep 2nd, 2025</div>
+                </forge-card>
+              </div>
+
+              <div class="activity-item">
+                <div class="timeline-marker timeline-marker--normal">
+                  <forge-icon name="circle" external></forge-icon>
+                </div>
+                <forge-card class="activity-card">
+                  <div class="activity-text">Home visit with Officer Sarah Martinez</div>
+                  <div class="activity-date">Sep 1st, 2025</div>
+                </forge-card>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visit History Tab Content -->
+          <div id="visit-history-content" class="tab-panel">
+            <div class="visit-history-header">
+              <h2 class="forge-typography--heading3 visit-history-title">Visit history</h2>
+              <forge-icon-button>
+                <forge-icon name="tune" external></forge-icon>
+              </forge-icon-button>
+            </div>
+
+            <div class="visit-history-list">
+              <forge-card class="visit-card">
+                <div class="visit-card-header">
+                  <forge-icon name="home" external class="visit-type-icon"></forge-icon>
+                  <div class="visit-header-content">
+                    <div class="visit-date">September 1st, 2025</div>
+                    <div class="visit-details">Home visit, 1 hour • Officer Sarah Martinez</div>
+                  </div>
+                </div>
+
+                <div class="visit-section">
+                  <h3 class="visit-section-title">Key Points</h3>
+                  <ul class="visit-key-points">
+                    <li>Employment search ongoing</li>
+                    <li>Community service: 15 hours completed</li>
+                    <li>Address verified</li>
+                    <li>No substance use reported</li>
+                  </ul>
+                </div>
+
+                <div class="visit-section">
+                  <h3 class="visit-section-title">Visit Notes</h3>
+                  <p class="visit-notes">Regular monthly check-in. John is still searching for employment. Discussed
+                    progress with anger management classes. Community service hours tracking reviewed. Overall positive
+                    progress.</p>
+                </div>
+
+                <forge-button variant="outlined" class="visit-action-button" full-width>
+                  Open visit summary
+                  <forge-icon name="open_in_new" slot="end" external></forge-icon>
+                </forge-button>
+              </forge-card>
+
+              <forge-card class="visit-card">
+                <div class="visit-card-header">
+                  <forge-icon name="phone" external class="visit-type-icon"></forge-icon>
+                  <div class="visit-header-content">
+                    <div class="visit-date">August 10th, 2025</div>
+                    <div class="visit-details">Remote, 15 mins • Officer Matthew Sumner</div>
+                  </div>
+                </div>
+
+                <div class="visit-section">
+                  <h3 class="visit-section-title">Key Points</h3>
+                  <ul class="visit-key-points">
+                    <li>Employment search ongoing</li>
+                    <li>Address verified</li>
+                  </ul>
+                </div>
+
+                <div class="visit-section">
+                  <h3 class="visit-section-title">Visit Notes</h3>
+                  <p class="visit-notes">Brief check-in call to confirm address change. No changes to employment.
+                    Reminder about upcoming in-person visit.</p>
+                </div>
+
+                <forge-button variant="outlined" class="visit-action-button" full-width>
+                  Open visit summary
+                  <forge-icon name="open_in_new" slot="end" external></forge-icon>
+                </forge-button>
+              </forge-card>
+            </div>
+          </div>
         </div>
 
       </aside>
     </forge-drawer>
     <main slot="body" class="content">
       <div class="content-container">
-        <h1 class="forge-typography--heading5 page-title">Complete your office visit with John Doe | October 3rd, 2025</h1>
+        <h1 class="forge-typography--heading5 page-title">Complete your office visit with John Doe | October 3rd, 2025
+        </h1>
         <forge-card style="margin-bottom: 16px;">
-          <p class="forge-typography--heading3 card-title" style="margin-bottom: 16px;">Review items</p>
+          <forge-text-field class="agenda-items-field">
+            <textarea id="agenda-items-textarea" placeholder="Type an agenda item and press enter to add it..."></textarea>
+          </forge-text-field>
+          <p class="forge-typography--heading3 card-title" style="margin-bottom: 16px;">Agenda items</p>
           <div class="review-items">
             <p class="forge-typography--body1 no-items-message">No items added yet</p>
-            </div>
+          </div>
 
-            <div class="recommended-items">
-              <p class="forge-typography--overline medium">Recommended items (based on recent activity)</p>
-              <forge-card class="recommended-item-card">
-                <div class="recommended-item-card-container">
+          
+
+          <!-- <div class="recommended-items">
+            <p class="forge-typography--overline medium">Recommended items (based on recent activity)</p>
+            <forge-card class="recommended-item-card">
+              <div class="recommended-item-card-container">
                 <p class="forge-typography--body2">Curfew violation on Sep 24th</p>
                 <forge-button variant="text" class="add-button">
                   <forge-icon name="add" slot="start" external></forge-icon>
                   <span>Add</span>
                 </forge-button>
               </div>
-              </forge-card>
-              <forge-card class="recommended-item-card">
-                <div class="recommended-item-card-container">
+            </forge-card>
+            <forge-card class="recommended-item-card">
+              <div class="recommended-item-card-container">
                 <p class="forge-typography--body2">Missed drug test on Sep 3rd</p>
                 <forge-button variant="text" class="add-button">
                   <forge-icon name="add" slot="start" external></forge-icon>
                   <span>Add</span>
                 </forge-button>
               </div>
-              </forge-card>
-            </div>
+            </forge-card>
             
+          </div> -->
+
         </forge-card>
 
 
         <forge-card>
           <h2 class="forge-typography--heading3 card-title">Visit Notes</h2>
-          <p class="forge-typography--subheading1 medium">Enter your observations, key discussion points, and any important notes here. Notes will be automatically saved and included in the visit summary.</p>
+          <p class="forge-typography--subheading1 medium">Enter your observations, key discussion points, and any
+            important notes here. Notes will be automatically saved and included in the visit summary.</p>
           <div id="recording-status" class="recording-status hidden">
             <forge-icon name="fiber_manual_record" external class="recording-indicator"></forge-icon>
             <span class="forge-typography--body2">Recording...</span>
@@ -253,6 +644,12 @@
             <textarea id="visit-notes" rows="12"></textarea>
           </forge-text-field>
         </forge-card>
+
+        <div class="action-buttons">
+          <forge-button variant="outlined" class="action-button">
+            <forge-icon name="save" external slot="start"></forge-icon>
+            Save notes</forge-button>
+          <forge-button variant="raised" class="action-button">Generate visit summary</forge-button>
       </div>
 
     </main>
@@ -283,110 +680,297 @@
       miniDrawer.style.display = 'none';
       fullDrawer.style.display = 'block';
 
+      // Tab Switching Functionality
+      function initializeTabSwitching() {
+        const tabBar = document.querySelector('forge-tab-bar');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        console.log('Tab bar found:', tabBar);
+        console.log('Tab panels found:', tabPanels.length);
+
+        if (tabBar) {
+          // Set up the event listener
+          tabBar.addEventListener('forge-tab-bar-change', (event) => {
+            const activeTabIndex = event.detail.activeTab;
+            console.log('Tab changed to index:', activeTabIndex);
+
+            // Hide all tab panels
+            tabPanels.forEach(panel => {
+              panel.classList.remove('active');
+            });
+
+            // Show the active tab panel
+            const tabNames = ['overview', 'terms', 'activity', 'visit-history'];
+            const activeTabName = tabNames[activeTabIndex];
+            const activePanel = document.getElementById(`${activeTabName}-content`);
+
+            if (activePanel) {
+              activePanel.classList.add('active');
+              console.log('Showing panel:', activeTabName);
+            } else {
+              console.log('Panel not found:', activeTabName);
+            }
+          });
+
+          // Also try listening for individual tab clicks as a fallback
+          const tabs = tabBar.querySelectorAll('forge-tab');
+          tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+              console.log('Tab clicked:', index);
+              // Hide all tab panels
+              tabPanels.forEach(panel => {
+                panel.classList.remove('active');
+              });
+
+              // Show the clicked tab panel
+              const tabNames = ['overview', 'terms', 'activity', 'visit-history'];
+              const activeTabName = tabNames[index];
+              const activePanel = document.getElementById(`${activeTabName}-content`);
+
+              if (activePanel) {
+                activePanel.classList.add('active');
+                console.log('Showing panel via click:', activeTabName);
+              }
+            });
+          });
+        } else {
+          console.log('Tab bar not found, retrying in 100ms...');
+          setTimeout(initializeTabSwitching, 100);
+        }
+      }
+
+      // Initialize tab switching
+      initializeTabSwitching();
+
       // Review Items Functionality
       const reviewItemsContainer = document.querySelector('.review-items');
       const addButtons = document.querySelectorAll('.add-button');
-      
+      const agendaItemsTextarea = document.getElementById('agenda-items-textarea');
+
+      // Handle all add buttons (both recommended items and since last visit cards)
       addButtons.forEach(button => {
         button.addEventListener('click', (e) => {
           e.preventDefault();
-          const card = button.closest('.recommended-item-card');
-          const itemText = card.querySelector('.forge-typography--body2').textContent;
+          const card = button.closest('forge-card');
+          let itemText = '';
           
-          // Remove the "No items added yet" message if it exists
-          const noItemsMessage = reviewItemsContainer.querySelector('.no-items-message');
-          if (noItemsMessage) {
-            noItemsMessage.remove();
+          // Check if it's a recommended item card
+          const recommendedText = card.querySelector('.forge-typography--body2');
+          if (recommendedText) {
+            itemText = recommendedText.textContent;
+          } else {
+            // Check if it's a since last visit card (compliance or success cards)
+            const cardContent = card.querySelector('.card-content-flex');
+            if (cardContent) {
+              // Look for both body2 and heading1 classes for main text
+              const mainText = cardContent.querySelector('.forge-typography--body2, .forge-typography--heading1');
+              if (mainText) {
+                itemText = mainText.textContent;
+              }
+            }
           }
           
-          // Create a new review item card with checkbox
-          const reviewItemCard = document.createElement('forge-card');
-          reviewItemCard.className = 'review-item-card';
-          reviewItemCard.innerHTML = `
-            <div class="review-item-content">
-              <forge-checkbox class="review-item-checkbox" id="checkbox-${Date.now()}">
-                <label>${itemText}</label>
-              </forge-checkbox>
-              <forge-button variant="text" class="remove-button">
-                <forge-icon name="close" external></forge-icon>
-              </forge-button>
-            </div>
-          `;
-          
-          // Add the new item to the review items container
-          reviewItemsContainer.appendChild(reviewItemCard);
-          
-          // Add event listener for the remove button
-          const removeButton = reviewItemCard.querySelector('.remove-button');
-          removeButton.addEventListener('click', (e) => {
-            e.preventDefault();
-            reviewItemCard.remove();
+          if (itemText) {
+            addAgendaItem(itemText, card);
             
-            // Show "No items added yet" if no items remain
-            if (reviewItemsContainer.children.length === 0) {
-              const noItemsMessage = document.createElement('p');
-              noItemsMessage.className = 'forge-typography--body1 no-items-message';
-              noItemsMessage.textContent = 'No items added yet';
-              reviewItemsContainer.appendChild(noItemsMessage);
+            // Hide the recommended item after adding (only for recommended items)
+            if (card.classList.contains('recommended-item-card')) {
+              card.style.display = 'none';
             }
-          });
-          
-          // Add event listener for the checkbox
-          const checkbox = reviewItemCard.querySelector('forge-checkbox');
-          const checkboxLabel = reviewItemCard.querySelector('label');
-          const visitNotesTextarea = document.getElementById('visit-notes');
-          
-          // Store the item text for visit notes functionality
-          const itemTextForNotes = itemText;
-          
-          // Function to handle checkbox state changes
-          const handleCheckboxChange = (isChecked) => {
-            if (isChecked) {
-              checkboxLabel.classList.add('strikethrough');
-              // Add item to visit notes
-              const currentNotes = visitNotesTextarea.value;
-              const timestamp = new Date().toLocaleTimeString();
-              const newEntry = `\n• [${timestamp}] ${itemTextForNotes}`;
-              visitNotesTextarea.value = currentNotes + newEntry;
-            } else {
-              checkboxLabel.classList.remove('strikethrough');
-              // Remove item from visit notes
-              const currentNotes = visitNotesTextarea.value;
-              const entryToRemove = `\n• [${new Date().toLocaleTimeString()}] ${itemTextForNotes}`;
-              // Use a more robust removal method
-              const lines = currentNotes.split('\n');
-              const filteredLines = lines.filter(line => !line.includes(itemTextForNotes));
-              visitNotesTextarea.value = filteredLines.join('\n');
-            }
-          };
-          
-          // Wait for the custom element to be defined
-          setTimeout(() => {
-            // Try multiple event approaches
-            checkbox.addEventListener('forge-checkbox-change', (e) => {
-              console.log('forge-checkbox-change event fired', e.detail);
-              handleCheckboxChange(e.detail.checked);
-            });
-            
-            checkbox.addEventListener('change', (e) => {
-              console.log('change event fired', e.target.checked);
-              handleCheckboxChange(e.target.checked);
-            });
-            
-            // Also try click event on the label
-            checkboxLabel.addEventListener('click', (e) => {
-              setTimeout(() => {
-                const isChecked = checkbox.checked;
-                console.log('Label clicked, checkbox checked:', isChecked);
-                handleCheckboxChange(isChecked);
-              }, 10);
-            });
-          }, 100);
-          
-          // Hide the recommended item after adding
-          card.style.display = 'none';
+          }
         });
       });
+
+      // Make review items container a drop zone
+      reviewItemsContainer.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+      });
+
+      reviewItemsContainer.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const draggedItem = document.querySelector('.dragging');
+        if (draggedItem && draggedItem !== e.target.closest('.review-item-card')) {
+          const afterElement = getDragAfterElement(reviewItemsContainer, e.clientY);
+          if (afterElement == null) {
+            reviewItemsContainer.appendChild(draggedItem);
+          } else {
+            reviewItemsContainer.insertBefore(draggedItem, afterElement);
+          }
+        }
+        draggedItem?.classList.remove('dragging');
+      });
+
+      // Function to add drag and drop listeners to an item
+      function addDragAndDropListeners(item) {
+        item.addEventListener('dragstart', (e) => {
+          item.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+        });
+
+        item.addEventListener('dragend', (e) => {
+          item.classList.remove('dragging');
+        });
+      }
+
+      // Function to determine where to insert the dragged element
+      function getDragAfterElement(container, y) {
+        const draggableElements = [...container.querySelectorAll('.review-item-card:not(.dragging)')];
+        
+        return draggableElements.reduce((closest, child) => {
+          const box = child.getBoundingClientRect();
+          const offset = y - box.top - box.height / 2;
+          
+          if (offset < 0 && offset > closest.offset) {
+            return { offset: offset, element: child };
+          } else {
+            return closest;
+          }
+        }, { offset: Number.NEGATIVE_INFINITY }).element;
+      }
+
+
+      // Agenda Items Functionality
+      if (agendaItemsTextarea) {
+        agendaItemsTextarea.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            const text = agendaItemsTextarea.value.trim();
+            
+            if (text) {
+              addAgendaItem(text);
+              agendaItemsTextarea.value = '';
+            }
+          }
+        });
+      }
+
+      // Function to add agenda item to review items
+      function addAgendaItem(itemText, sourceCard = null) {
+        // Remove the "No items added yet" message if it exists
+        const noItemsMessage = reviewItemsContainer.querySelector('.no-items-message');
+        if (noItemsMessage) {
+          noItemsMessage.remove();
+        }
+
+        // Change button to "added" badge if source card is provided
+        if (sourceCard) {
+          const addButton = sourceCard.querySelector('.add-button');
+          if (addButton) {
+            addButton.outerHTML = '<forge-badge class="added-badge" theme="info-secondary"><forge-icon name="alert" external slot="start"></forge-icon>Added</forge-badge>';
+            sourceCard.setAttribute('data-added', 'true');
+          }
+        }
+
+        // Create a new review item card with checkbox
+        const reviewItemCard = document.createElement('forge-card');
+        reviewItemCard.className = 'review-item-card';
+        reviewItemCard.draggable = true;
+        reviewItemCard.innerHTML = `
+          <div class="review-item-content">
+            <forge-icon name="drag_indicator" external class="drag-handle"></forge-icon>
+            <forge-checkbox class="review-item-checkbox" id="checkbox-${Date.now()}">
+              <label>${itemText}</label>
+            </forge-checkbox>
+            <forge-button variant="text" class="remove-button">
+              <forge-icon name="close" external></forge-icon>
+            </forge-button>
+          </div>
+        `;
+
+        // Add the new item to the review items container
+        reviewItemsContainer.appendChild(reviewItemCard);
+
+        // Add drag and drop functionality
+        addDragAndDropListeners(reviewItemCard);
+
+        // Add event listener for the remove button
+        const removeButton = reviewItemCard.querySelector('.remove-button');
+        removeButton.addEventListener('click', (e) => {
+          e.preventDefault();
+          
+          // Restore the add button if this item was added from a card
+          if (sourceCard) {
+            const addedBadge = sourceCard.querySelector('.added-badge');
+            if (addedBadge) {
+              addedBadge.outerHTML = `
+                <forge-button variant="text" class="add-button">
+                  <forge-icon name="add" slot="start" external></forge-icon>
+                  to agenda
+                </forge-button>
+              `;
+              sourceCard.removeAttribute('data-added');
+              
+              // Re-add event listener to the new button
+              const newButton = sourceCard.querySelector('.add-button');
+              newButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                addAgendaItem(itemText, sourceCard);
+              });
+            }
+          }
+          
+          reviewItemCard.remove();
+
+          // Show "No items added yet" if no items remain
+          if (reviewItemsContainer.children.length === 0) {
+            const noItemsMessage = document.createElement('p');
+            noItemsMessage.className = 'forge-typography--body1 no-items-message';
+            noItemsMessage.textContent = 'No items added yet';
+            reviewItemsContainer.appendChild(noItemsMessage);
+          }
+        });
+
+        // Add event listener for the checkbox
+        const checkbox = reviewItemCard.querySelector('forge-checkbox');
+        const checkboxLabel = reviewItemCard.querySelector('label');
+        const visitNotesTextarea = document.getElementById('visit-notes');
+
+        // Store the item text for visit notes functionality
+        const itemTextForNotes = itemText;
+
+        // Function to handle checkbox state changes
+        const handleCheckboxChange = (isChecked) => {
+          if (isChecked) {
+            checkboxLabel.classList.add('strikethrough');
+            // Add item to visit notes
+            const currentNotes = visitNotesTextarea.value;
+            const timestamp = new Date().toLocaleTimeString();
+            const newEntry = `\n• [${timestamp}] ${itemTextForNotes}`;
+            visitNotesTextarea.value = currentNotes + newEntry;
+          } else {
+            checkboxLabel.classList.remove('strikethrough');
+            // Remove item from visit notes
+            const currentNotes = visitNotesTextarea.value;
+            const lines = currentNotes.split('\n');
+            const filteredLines = lines.filter(line => !line.includes(itemTextForNotes));
+            visitNotesTextarea.value = filteredLines.join('\n');
+          }
+        };
+
+        // Wait for the custom element to be defined
+        setTimeout(() => {
+          // Try multiple event approaches
+          checkbox.addEventListener('forge-checkbox-change', (e) => {
+            console.log('forge-checkbox-change event fired', e.detail);
+            handleCheckboxChange(e.detail.checked);
+          });
+
+          checkbox.addEventListener('change', (e) => {
+            console.log('change event fired', e.target.checked);
+            handleCheckboxChange(e.target.checked);
+          });
+
+          // Also try click event on the label
+          checkboxLabel.addEventListener('click', (e) => {
+            setTimeout(() => {
+              const isChecked = checkbox.checked;
+              console.log('Label clicked, checkbox checked:', isChecked);
+              handleCheckboxChange(isChecked);
+            }, 10);
+          });
+        }, 100);
+      }
 
       // Speech Recognition Setup
       const startRecordingBtn = document.getElementById('start-recording-btn');
@@ -443,7 +1027,7 @@
 
         // Show user-friendly error messages
         let errorMessage = '';
-        switch(event.error) {
+        switch (event.error) {
           case 'network':
             errorMessage = 'Network error: Please check your internet connection. Speech recognition requires an active internet connection.';
             break;
